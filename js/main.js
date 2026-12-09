@@ -1,27 +1,49 @@
 /* Declaracion De variables Iniciales*/
-let nombreAlumno = undefined
-let apellidoAlumno = undefined
-const materia = "INGLES"
+let nombreAlumno
+let apellidoAlumno
+let respuesta
 
-/* Mensaje Inicial*/
-alert("Carga de 3 notas de " + materia)
+let carga=0
+let contador=0
+let nota=0
+let aux=0
+
+const materia = "INGLES"
 
 /* Solicitud De Nombre*/
 nombreAlumno= prompt("Ingresar nombre del Alumno")
 apellidoAlumno= prompt("Ingresar apellido del Alumno")
 const nombreCompleto = nombreAlumno + " " + apellidoAlumno;
 
-console.log (nombreCompleto)
 
-/* Solicitud De Notas*/
-let nota1 = Number( prompt("Ingrese la Primera Nota")) 
-let nota2 = Number( prompt("Ingrese la Segunda Nota")) 
-let nota3 = Number( prompt("Ingrese la Tercera Nota")) 
+alert("Realizaremos La carga de notas de " + materia + " Para el Alumno\n\n "+ nombreCompleto)
 
+while(carga==0){
+    nota = Number(prompt("Ingrese las notas una por una a continuacion"))
+    aux = nota+aux
+    contador ++
+    respuesta="continuar"
+    while(respuesta =="continuar"){
+        respuesta = prompt("Desea contionuar con la Carga\nEscribe SI/NO para seguir")
+
+        console.log =(respuesta)
+        if (respuesta=="SI" || respuesta=="si"){
+            alert("Coninuamos con la siguiente nota")
+            respuesta="fin"
+        }else if (respuesta=="NO" || respuesta =="no"){
+            alert("Terminamos con la carga de notas")
+            respuesta="fin"
+            carga=1
+            nota =aux
+        }else{
+            alert("Opcion Invalida")
+            respuesta="continuar"
+        }
+    }
+}
 
 /* Calculo Del Promedio*/
-let promedio = (nota1+nota2+nota3)/3
-console.log(promedio)
+let promedio = nota/contador
 
 /* Informar Resultado*/
 alert("El promedio del Alumno " + nombreCompleto + "\nEs de: "+ promedio + " para "+ materia)
